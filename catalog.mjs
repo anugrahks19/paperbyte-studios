@@ -1,5 +1,5 @@
 export const site = {
-  support: 'anugrahks2006@gmail.com',
+  support: 'support@crezora.work',
   checkoutLive: false,
   policyDate: 'November 25, 2026',
 };
