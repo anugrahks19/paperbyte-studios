@@ -20,6 +20,7 @@ function page(title, description, content, pageClass = '') {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(description)}">
   <meta name="theme-color" content="#faf9f6">
+  <meta name="p:domain_verify" content="a983ade414975d50671a4690d592cd04"/>
   <title>${escape(title)}</title>
   <link rel="stylesheet" href="/styles.css">
   ${pageClass ? '' : '<script src="/site.js" defer></script>'}
