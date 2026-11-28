@@ -3,7 +3,6 @@ import { collections, site, tiers } from './catalog.mjs';
 
 const brand = 'Paperbyte Studios';
 const output = new URL('./dist/', import.meta.url);
-const checkout = (id) => `https://www.creem.io/product/${id}`;
 const escape = (value) => String(value).replace(/[&<>"']/g, (character) => ({
   '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
 })[character]);
@@ -74,7 +73,7 @@ function collectionCard(collection) {
           <div class="offer-heading"><span class="tier">${tier.label}</span><span class="price">${tier.price} <small>${tier.detail}</small></span></div>
           <h4>${escape(offer.name)}</h4>
           <p>${escape(offer.summary)}</p>
-          <a class="offer-link" aria-label="${tier.action}, ${escape(offer.name)}, on Creem" href="${checkout(offer.creem)}">${tier.action} <span aria-hidden="true">↗</span></a>
+          <a class="offer-link" aria-label="${tier.action}, ${escape(offer.name)}, on Gumroad" href="${escape(offer.gumroad)}">${tier.action} <span aria-hidden="true">↗</span></a>
         </li>`;
       }).join('\n')}
     </ul>
@@ -113,10 +112,10 @@ const home = page(`${brand} | Digital planners, budget tools & reading journals`
     </section>
     <section class="shop-guide" id="how-it-works" aria-labelledby="guide-title">
       <div class="wrap guide-grid">
-        <div><h2 id="guide-title">From checkout<br>to your desk.</h2><p>${site.checkoutLive ? 'Choose an edition above to open its secure Creem checkout.' : 'The catalog is open for browsing. Checkout will open after Creem approves the store.'}</p></div>
+        <div><h2 id="guide-title">From checkout<br>to your desk.</h2><p>Choose an edition above to view it on Gumroad.</p></div>
         <ol class="guide-steps">
           <li><span aria-hidden="true">01</span><div><h3>Choose your edition</h3><p>Freebies are $0. Core starts at $10 USD and Bundle starts at $25 USD. Paid products are one-time, pay-what-you-want purchases.</p></div></li>
-          <li><span aria-hidden="true">02</span><div><h3>Download your ZIP</h3><p>After checkout, Creem provides access to your files. Unzip the package and open the included Start Here guide.</p></div></li>
+          <li><span aria-hidden="true">02</span><div><h3>Download your ZIP</h3><p>After checkout, Gumroad provides access to your files. Unzip the package and open the included Start Here guide.</p></div></li>
           <li><span aria-hidden="true">03</span><div><h3>Use it your way</h3><p>Print with US Letter paper, annotate PDFs on a tablet, or open the included Excel and Notion files where available.</p></div></li>
         </ol>
       </div>
@@ -136,16 +135,16 @@ function policy(title, sections) {
 const privacy = policy('Privacy Policy', [
   ['Who we are', 'Paperbyte Studios operates this catalog for downloadable planners, budgeting workbooks, and journals. For privacy questions, contact ' + mailLink + '.'],
   ['Site visits', 'This catalog has no account registration, contact forms, or advertising or analytics scripts. Our hosting provider, Vercel, may process technical request information such as IP addresses and browser information to serve and secure the site. See the <a href="https://vercel.com/legal/privacy-policy">Vercel Privacy Policy</a>.'],
-  ['Orders and checkout', 'Product links open Creem, our merchant of record. Creem collects and processes order and payment information under its <a href="https://www.creem.io/privacy">Privacy Notice</a>. Paperbyte Studios may receive order information, such as a buyer’s email and the product purchased, to help provide downloads and support. This catalog does not collect payment details.'],
+  ['Orders and checkout', 'Product links open Gumroad, our merchant of record. Gumroad collects and processes order and payment information under its <a href="https://gumroad.com/privacy">Privacy Notice</a>. Paperbyte Studios may receive order information, such as a buyer’s email and the product purchased, to help provide downloads and support. This catalog does not collect payment details.'],
   ['Email and support', 'If you contact us by email, we use the email address and the information you share to answer your request. We may retain support and order records as needed to resolve issues and meet applicable obligations. Please avoid sending payment card details by email.'],
-  ['Privacy requests', 'You can email us at ' + mailLink + ' to ask about information Paperbyte Studios holds about you or to make a privacy request. For payment information that Creem handles, use the contact information in its Privacy Notice.'],
+  ['Privacy requests', 'You can email us at ' + mailLink + ' to ask about information Paperbyte Studios holds about you or to make a privacy request. For payment information that Gumroad handles, use the contact information in its Privacy Notice.'],
 ]);
 
 const terms = policy('Terms of Service', [
-  ['Products and pricing', 'Paperbyte Studios provides downloadable digital products for personal use. The product listing shows what is included and the price or minimum price in USD. Paid editions are one-time purchases. Creem acts as merchant of record and its <a href="https://www.creem.io/buyer-terms">Buyer Terms</a> apply to checkout.'],
-  ['Delivery and compatibility', 'Creem provides access to the download after checkout. Files arrive in a ZIP archive with setup instructions. Check the product listing for formats and software requirements before ordering. For download issues, contact ' + mailLink + ' with your order reference.'],
+  ['Products and pricing', 'Paperbyte Studios provides downloadable digital products for personal use. The product listing shows what is included and the price or minimum price in USD. Paid editions are one-time purchases. Gumroad acts as merchant of record and its <a href="https://gumroad.com/terms">Terms of Service</a> apply to checkout.'],
+  ['Delivery and compatibility', 'Gumroad provides access to the download after checkout. Files arrive in a ZIP archive with setup instructions. Check the product listing for formats and software requirements before ordering. For download issues, contact ' + mailLink + ' with your order reference.'],
   ['Personal-use license', 'You may use and print the files for your own personal use. The files and their contents may not be resold, publicly shared, or redistributed. © 2026–2027 Paperbyte Studios.'],
-  ['Refunds and consumer rights', 'If there is a problem with your order, email ' + mailLink + ' or use the support details on your Creem receipt. Creem processes eligible refunds under its Buyer Terms and applicable law. These terms do not limit any mandatory consumer rights.'],
+  ['Refunds and consumer rights', 'If there is a problem with your order, email ' + mailLink + ' or use the support details on your Gumroad receipt. We review refund requests in accordance with applicable law. Refunds for Gumroad orders are issued through Gumroad. These terms do not limit any mandatory consumer rights.'],
   ['Use of templates', 'The templates are designed for personal organization, recordkeeping, and reading. Budget workbooks are planning tools and do not provide financial advice.'],
 ]);
 
